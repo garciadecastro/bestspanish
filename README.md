@@ -1,38 +1,48 @@
-# .
+# BestSpanish
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicación Web Progresiva (PWA) educativa para la enseñanza y práctica interactiva de español como lengua extranjera (ELE / DELE / SIELE), diseñada bajo enfoque _mobile-first_ para funcionar de manera fluida en teléfonos móviles, tablets y escritorio, incluso con conexión intermitente.
 
-## Recommended IDE Setup
+## Stack tecnológico
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Framework:** Vue 3 (`Composition API` estricta con `<script setup>`)
+- **Empaquetador y servidor de desarrollo:** Vite
+- **Soporte PWA:** `vite-plugin-pwa`
+- **Estilos:** CSS nativo modular y variables globales _mobile-first_ (`src/assets/main.css`)
 
-## Recommended Browser Setup
+## Arquitectura del proyecto
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```text
+bestspanish/
+├── public/              # Activos estáticos intocables (iconos PWA, favicon)
+├── src/
+│   ├── assets/          # Recursos procesados por Vite (main.css)
+│   ├── components/      # Componentes Vue reutilizables (PascalCase)
+│   ├── App.vue          # Componente raíz de la aplicación
+│   └── main.js          # Punto de entrada y montaje de Vue
+├── index.html           # Documento HTML base
+├── jsconfig.json        # Configuración de alias (@/ -> ./src/)
+├── package.json         # Dependencias y scripts de npm
+└── vite.config.js       # Configuración de Vite y PWA
+```
 
-## Customize configuration
+## Requisitos e instalación
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Requiere **Node.js** (`^22.18.0 || >=24.12.0`).
 
-## Project Setup
-
-```sh
+```bash
+# Instalar dependencias
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# Arrancar servidor de desarrollo con recarga en vivo
 npm run dev
-```
 
-### Compile and Minify for Production
-
-```sh
+# Compilar para producción (genera carpeta dist/)
 npm run build
+
+# Previsualizar la compilación de producción localmente
+npm run preview
 ```
+
+## Documentación de arquitectura
+
+La guía paso a paso de construcción, decisiones técnicas y fundamentos de Vue 3 se mantiene de forma independiente en el repositorio hermano `bestspanish-guia`.
